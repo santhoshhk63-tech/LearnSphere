@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnSphere | Learn. Build. Grow.</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", Arial, sans-serif;
+            background: #f6f8fc;
+            color: #202124;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar-custom {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+
+            padding: 16px 6%;
+        }
+
+        .brand {
+            font-size: 30px;
+            font-weight: 800;
+
+            background: linear-gradient(
+                90deg,
+                #4f46e5,
+                #9333ea,
+                #ec4899
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-link-custom {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        .nav-link-custom:hover {
+            color: #4f46e5;
+        }
+
+        .nav-login {
+            text-decoration: none;
+
+            color: white;
+
+            padding: 10px 22px;
+
+            border-radius: 10px;
+
+            font-weight: 600;
+
+            background: linear-gradient(
+                90deg,
+                #4f46e5,
+                #9333ea
+            );
+
+            transition: 0.3s;
+        }
+
+        .nav-login:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 20px rgba(79,70,229,0.3);
+
+            color: white;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+
+            overflow: hidden;
+
+            min-height: 560px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 80px 8%;
+
+            background:
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(99,102,241,0.45),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(236,72,153,0.35),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #111827,
+                    #1e1b4b,
+                    #312e81
+                );
+
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .badge-custom {
+
+            display: inline-block;
+
+            padding: 8px 18px;
+
+            border-radius: 50px;
+
+            background: rgba(255,255,255,0.12);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            backdrop-filter: blur(10px);
+
+            font-size: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .hero-title {
+
+            font-size: clamp(42px, 7vw, 72px);
+
+            font-weight: 800;
+
+            line-height: 1.05;
+
+            margin-bottom: 25px;
+        }
+
+        .hero-title span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #a5b4fc,
+                    #f0abfc,
+                    #f9a8d4
+                );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text {
+
+            font-size: 19px;
+
+            line-height: 1.7;
+
+            color: #d1d5db;
+
+            max-width: 680px;
+
+            margin: auto auto 35px;
+        }
+
+        .hero-buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-custom {
+
+            padding: 14px 28px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #6366f1,
+                    #9333ea
+                );
+
+            transition: 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 30px rgba(99,102,241,0.35);
+
+            color: white;
+        }
+
+        .btn-outline-custom {
+
+            padding: 14px 28px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            border: 1px solid rgba(255,255,255,0.35);
+
+            background: rgba(255,255,255,0.08);
+
+            transition: 0.3s;
+        }
+
+        .btn-outline-custom:hover {
+
+            background: white;
+
+            color: #312e81;
+        }
+
+
+        /* ================= STATS ================= */
+
+        .stats {
+
+            width: 90%;
+
+            max-width: 1000px;
+
+            margin: -55px auto 70px;
+
+            position: relative;
+
+            z-index: 5;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .stat-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.1);
+
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+
+            transform: translateY(-7px);
+        }
+
+        .stat-icon {
+
+            font-size: 28px;
+
+            color: #6366f1;
+
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            color: #111827;
+        }
+
+        .stat-text {
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* ================= ABOUT ================= */
+
+        .section {
+
+            width: 90%;
+
+            max-width: 1100px;
+
+            margin: 0 auto 80px;
+        }
+
+        .section-heading {
+
+            text-align: center;
+
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+
+            font-size: 40px;
+
+            font-weight: 800;
+
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+
+            color: #6b7280;
+
+            font-size: 17px;
+        }
+
+        .about-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .about-card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            border: 1px solid #e5e7eb;
+
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .about-icon {
+
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 15px;
+
+            background: #eef2ff;
+
+            color: #4f46e5;
+
+            font-size: 25px;
+
+            margin-bottom: 20px;
+        }
+
+        .about-card h4 {
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+        }
+
+        .about-card p {
+
+            color: #6b7280;
+
+            line-height: 1.7;
+
+            margin: 0;
+        }
+
+
+        /* ================= TECHNOLOGIES ================= */
+
+        .tech-section {
+
+            background: #111827;
+
+            padding: 80px 8%;
+
+            color: white;
+
+            text-align: center;
+        }
+
+        .tech-section h2 {
+
+            font-size: 40px;
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+        .tech-section p {
+
+            color: #9ca3af;
+
+            margin-bottom: 40px;
+        }
+
+        .tech-container {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 15px;
+        }
+
+        .tech {
+
+            padding: 12px 20px;
+
+            border-radius: 50px;
+
+            background: rgba(255,255,255,0.08);
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+            color: #e5e7eb;
+
+            transition: 0.3s;
+        }
+
+        .tech:hover {
+
+            background: #6366f1;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* ================= CTA ================= */
+
+        .cta {
+
+            width: 90%;
+
+            max-width: 1100px;
+
+            margin: 80px auto;
+
+            padding: 65px 30px;
+
+            text-align: center;
+
+            border-radius: 25px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed,
+                    #db2777
+                );
+
+            box-shadow:
+                0 20px 50px rgba(79,70,229,0.25);
+        }
+
+        .cta h2 {
+
+            font-size: 40px;
+
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+
+            color: #ede9fe;
+
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+
+            display: inline-block;
+
+            padding: 14px 30px;
+
+            background: white;
+
+            color: #4f46e5;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+        .cta-button:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.2);
+
+            color: #4f46e5;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+
+            background: #0f172a;
+
+            color: #94a3b8;
+
+            text-align: center;
+
+            padding: 30px;
+
+            font-size: 14px;
+        }
+
+        .footer strong {
+
+            color: white;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:768px) {
+
+            .navbar-custom {
+
+                padding: 15px 20px;
+            }
+
+            .nav-link-custom {
+
+                display: none;
+            }
+
+            .hero {
+
+                padding: 70px 20px;
+            }
+
+            .hero-title {
+
+                font-size: 45px;
+            }
+
+            .stats {
+
+                grid-template-columns: 1fr;
+
+                margin-top: 30px;
+
+                margin-bottom: 60px;
+            }
+
+            .about-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2,
+            .tech-section h2,
+            .cta h2 {
+
+                font-size: 32px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar-custom">
+
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+
+        <div class="brand">
+            LearnSphere
+        </div>
+
+        <div class="d-flex align-items-center">
+
+            <a href="#about"
+               class="nav-link-custom">
+                About
+            </a>
+
+            <a href="#courses"
+               class="nav-link-custom">
+                Courses
+            </a>
+
+            <a href="/index"
+               class="nav-login ms-4">
+                Login / Register
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge-custom">
+            🚀 Learn • Build • Grow
+        </div>
+
+        <h1 class="hero-title">
+
+            Turn Your
+            <span>Ideas Into Skills.</span>
+
+        </h1>
+
+        <p class="hero-text">
+
+            Learn Java, Spring Boot, MySQL, DSA and Full Stack
+            Development through practical courses, real-world
+            projects and hands-on coding.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/index"
+               class="btn-primary-custom">
+
+                Start Learning
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+            <a href="#about"
+               class="btn-outline-custom">
+
+                Explore LearnSphere
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<div class="stats">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="bi bi-code-slash"></i>
+        </div>
+
+        <div class="stat-number">
+            Java
+        </div>
+
+        <div class="stat-text">
+            Programming
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="bi bi-layers"></i>
+        </div>
+
+        <div class="stat-number">
+            Full Stack
+        </div>
+
+        <div class="stat-text">
+            Development
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="bi bi-braces"></i>
+        </div>
+
+        <div class="stat-number">
+            DSA
+        </div>
+
+        <div class="stat-text">
+            Interview Preparation
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="section"
+         id="about">
+
+    <div class="section-heading">
+
+        <h2>
+            Everything You Need To Grow
+        </h2>
+
+        <p>
+            Learn practical skills that help you become a better developer.
+        </p>
+
+    </div>
+
+
+    <div class="about-grid">
+
+
+        <div class="about-card">
+
+            <div class="about-icon">
+                <i class="bi bi-cup-hot"></i>
+            </div>
+
+            <h4>
+                Master Java
+            </h4>
+
+            <p>
+                Learn Java programming from the basics to advanced
+                concepts with practical examples and coding exercises.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-icon">
+                <i class="bi bi-server"></i>
+            </div>
+
+            <h4>
+                Build Backend Applications
+            </h4>
+
+            <p>
+                Build real-world applications using Spring Boot,
+                Hibernate and MySQL.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-icon">
+                <i class="bi bi-diagram-3"></i>
+            </div>
+
+            <h4>
+                Master DSA
+            </h4>
+
+            <p>
+                Improve your problem-solving skills with Data Structures
+                and Algorithms designed for technical interviews.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-icon">
+                <i class="bi bi-laptop"></i>
+            </div>
+
+            <h4>
+                Build Real Projects
+            </h4>
+
+            <p>
+                Apply what you learn by building practical projects
+                and understanding how real applications work.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= TECHNOLOGIES ================= -->
+
+<section class="tech-section"
+         id="courses">
+
+    <h2>
+        Technologies You'll Learn
+    </h2>
+
+    <p>
+        Build your developer toolkit with industry-relevant technologies.
+    </p>
+
+
+    <div class="tech-container">
+
+        <span class="tech">Java</span>
+
+        <span class="tech">Spring Boot</span>
+
+        <span class="tech">Hibernate</span>
+
+        <span class="tech">MySQL</span>
+
+        <span class="tech">HTML</span>
+
+        <span class="tech">CSS</span>
+
+        <span class="tech">Bootstrap</span>
+
+        <span class="tech">JavaScript</span>
+
+        <span class="tech">DSA</span>
+
+        <span class="tech">Git</span>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>
+        Ready To Start Learning? 🚀
+    </h2>
+
+    <p>
+        Create your LearnSphere account and start building
+        your developer journey today.
+    </p>
+
+    <a href="/index"
+       class="cta-button">
+
+        Login / Register
+        <i class="bi bi-arrow-right"></i>
+
+    </a>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    © 2026 <strong>LearnSphere</strong>
+
+    • Learn • Build • Grow
+
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>LearnSphere | My Courses</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+
+        /* ================= BODY ================= */
+
+        body{
+
+            min-height:100vh;
+
+            font-family:Arial,sans-serif;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 20%,
+                    rgba(99,102,241,0.45),
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(236,72,153,0.35),
+                    transparent 35%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #111827,
+                    #1e1b4b,
+                    #312e81
+                );
+
+            color:white;
+
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar-custom{
+
+            height:75px;
+
+            padding:0 7%;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            background:rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(15px);
+
+            border-bottom:1px solid rgba(255,255,255,0.12);
+
+        }
+
+
+        .logo{
+
+            font-size:30px;
+
+            font-weight:800;
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    #a5b4fc,
+                    #f0abfc,
+                    #f9a8d4
+                );
+
+            -webkit-background-clip:text;
+
+            -webkit-text-fill-color:transparent;
+
+        }
+
+
+        .dashboard-btn{
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:9px 20px;
+
+            border-radius:10px;
+
+            border:1px solid rgba(255,255,255,0.25);
+
+            background:rgba(255,255,255,0.08);
+
+            font-weight:600;
+
+            transition:0.3s;
+
+        }
+
+
+        .dashboard-btn:hover{
+
+            background:white;
+
+            color:#312e81;
+
+            transform:translateY(-2px);
+
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .main-container{
+
+            width:100%;
+
+            max-width:1200px;
+
+            margin:auto;
+
+            padding:50px 25px;
+
+        }
+
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header{
+
+            text-align:center;
+
+            margin-bottom:45px;
+
+        }
+
+
+        .badge{
+
+            display:inline-block;
+
+            padding:8px 18px;
+
+            border-radius:50px;
+
+            background:rgba(255,255,255,0.1);
+
+            border:1px solid rgba(255,255,255,0.2);
+
+            color:#e2e8f0;
+
+            font-size:14px;
+
+            margin-bottom:18px;
+
+        }
+
+
+        .page-title{
+
+            font-size:48px;
+
+            font-weight:800;
+
+            line-height:1.15;
+
+            margin-bottom:12px;
+
+        }
+
+
+        .page-title span{
+
+            background:
+
+                linear-gradient(
+                    90deg,
+                    #a5b4fc,
+                    #f0abfc,
+                    #f9a8d4
+                );
+
+            -webkit-background-clip:text;
+
+            -webkit-text-fill-color:transparent;
+
+        }
+
+
+        .page-subtitle{
+
+            color:#cbd5e1;
+
+            font-size:17px;
+
+            line-height:1.6;
+
+        }
+
+
+        /* ================= COURSE GRID ================= */
+
+        .course-container{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(auto-fit,minmax(300px,1fr));
+
+            gap:30px;
+
+        }
+
+
+        /* ================= COURSE CARD ================= */
+
+        .course-card{
+
+            background:rgba(255,255,255,0.09);
+
+            backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            border-radius:25px;
+
+            padding:30px;
+
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.3);
+
+            transition:0.3s;
+
+        }
+
+
+        .course-card:hover{
+
+            transform:translateY(-8px);
+
+            border-color:rgba(165,180,252,0.5);
+
+            box-shadow:
+                0 30px 70px rgba(0,0,0,0.4);
+
+        }
+
+
+        /* ================= COURSE ICON ================= */
+
+        .course-icon{
+
+            width:65px;
+
+            height:65px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border-radius:18px;
+
+            font-size:30px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #9333ea,
+                    #db2777
+                );
+
+            box-shadow:
+                0 10px 25px rgba(99,102,241,0.35);
+
+            margin-bottom:22px;
+
+        }
+
+
+        /* ================= COURSE NAME ================= */
+
+        .course-name{
+
+            color:white;
+
+            font-size:25px;
+
+            font-weight:800;
+
+            margin-bottom:15px;
+
+        }
+
+
+        /* ================= COURSE ID ================= */
+
+        .course-id{
+
+            color:#94a3b8;
+
+            font-size:14px;
+
+            margin-bottom:18px;
+
+        }
+
+
+        .course-id strong{
+
+            color:#cbd5e1;
+
+        }
+
+
+        /* ================= PRICE ================= */
+
+        .price-label{
+
+            color:#94a3b8;
+
+            font-size:13px;
+
+            margin-bottom:3px;
+
+        }
+
+
+        .course-price{
+
+            font-size:25px;
+
+            font-weight:800;
+
+            color:#86efac;
+
+            margin-bottom:20px;
+
+        }
+
+
+        /* ================= PURCHASED BADGE ================= */
+
+        .my-course-badge{
+
+            display:inline-flex;
+
+            align-items:center;
+
+            gap:6px;
+
+            background:rgba(34,197,94,0.12);
+
+            border:1px solid rgba(134,239,172,0.25);
+
+            color:#86efac;
+
+            padding:8px 15px;
+
+            border-radius:50px;
+
+            font-size:14px;
+
+            font-weight:600;
+
+            margin-bottom:25px;
+
+        }
+
+
+        /* ================= CONTINUE BUTTON ================= */
+
+        .course-btn{
+
+            display:block;
+
+            width:100%;
+
+            text-align:center;
+
+            text-decoration:none;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #9333ea,
+                    #db2777
+                );
+
+            color:white;
+
+            padding:13px;
+
+            border-radius:12px;
+
+            font-size:16px;
+
+            font-weight:700;
+
+            transition:0.3s;
+
+            box-shadow:
+                0 8px 20px rgba(99,102,241,0.2);
+
+        }
+
+
+        .course-btn:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:
+                0 12px 30px rgba(99,102,241,0.4);
+
+            color:white;
+
+        }
+
+
+        /* ================= EMPTY STATE ================= */
+
+        .no-courses{
+
+            text-align:center;
+
+            padding:60px 30px;
+
+            background:rgba(255,255,255,0.09);
+
+            backdrop-filter:blur(18px);
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            border-radius:25px;
+
+            box-shadow:
+                0 25px 60px rgba(0,0,0,0.3);
+
+        }
+
+
+        .empty-icon{
+
+            font-size:55px;
+
+            margin-bottom:20px;
+
+        }
+
+
+        .no-courses h3{
+
+            color:white;
+
+            font-weight:700;
+
+            margin-bottom:10px;
+
+        }
+
+
+        .no-courses p{
+
+            color:#94a3b8;
+
+            margin-bottom:25px;
+
+        }
+
+
+        /* ================= EXPLORE BUTTON ================= */
+
+        .explore-btn{
+
+            display:inline-block;
+
+            color:white;
+
+            text-decoration:none;
+
+            padding:11px 22px;
+
+            border-radius:10px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #9333ea,
+                    #db2777
+                );
+
+            font-weight:600;
+
+            transition:0.3s;
+
+        }
+
+
+        .explore-btn:hover{
+
+            transform:translateY(-2px);
+
+            color:white;
+
+            box-shadow:
+                0 10px 25px rgba(99,102,241,0.35);
+
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:900px){
+
+            .page-title{
+
+                font-size:42px;
+
+            }
+
+        }
+
+
+        @media(max-width:600px){
+
+            .navbar-custom{
+
+                padding:0 20px;
+
+            }
+
+            .logo{
+
+                font-size:25px;
+
+            }
+
+            .main-container{
+
+                padding:35px 15px;
+
+            }
+
+            .page-title{
+
+                font-size:36px;
+
+            }
+
+            .course-card{
+
+                padding:25px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar-custom">
+
+    <div class="logo">
+
+        LearnSphere
+
+    </div>
+
+
+    <a href="/studentHome"
+       class="dashboard-btn">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Dashboard
+
+    </a>
+
+</nav>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main-container">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="page-header">
+
+        <div class="badge">
+
+            🎓 Student • My Learning
+
+        </div>
+
+
+        <h1 class="page-title">
+
+            My <span>Courses</span> 📚
+
+        </h1>
+
+
+        <p class="page-subtitle">
+
+            Continue learning and improve your coding skills
+
+        </p>
+
+    </div>
+
+
+
+    <!-- ================= COURSES ================= -->
+
+    <div class="course-container"
+         th:if="${courses != null and !courses.isEmpty()}">
+
+
+        <!-- COURSE CARD -->
+
+        <div class="course-card"
+             th:each="course : ${courses}">
+
+
+            <!-- COURSE ICON -->
+
+            <div class="course-icon">
+
+                <i class="bi bi-code-slash"></i>
+
+            </div>
+
+
+            <!-- COURSE NAME -->
+
+            <div class="course-name"
+                 th:text="${course.courseName}">
+
+                Java Programming
+
+            </div>
+
+
+            <!-- COURSE ID -->
+
+            <div class="course-id">
+
+                <i class="bi bi-hash"></i>
+
+                Course ID:
+
+                <strong th:text="${course.courseId}">
+
+                    101
+
+                </strong>
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div>
+
+                <div class="price-label">
+
+                    Course Price
+
+                </div>
+
+
+                <div class="course-price">
+
+                    ₹
+
+                    <span th:text="${course.coursePrice}">
+
+                        999
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PURCHASED STATUS -->
+
+            <div>
+
+                <span class="my-course-badge">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    Purchased
+
+                </span>
+
+            </div>
+
+
+            <!-- CONTINUE COURSE -->
+
+            <a th:href="@{/myCourse(courseId=${course.courseId})}"
+               class="course-btn">
+
+                <i class="bi bi-play-circle me-2"></i>
+
+                Continue Course
+
+                <i class="bi bi-arrow-right ms-1"></i>
+
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================= NO COURSES ================= -->
+
+    <div class="no-courses"
+         th:if="${courses == null or courses.isEmpty()}">
+
+
+        <div class="empty-icon">
+
+            📚
+
+        </div>
+
+
+        <h3>
+
+            You haven't purchased any courses yet
+
+        </h3>
+
+
+        <p>
+
+            Explore our courses and start your learning journey.
+
+        </p>
+
+
+        <a href="/goToBuyCourses"
+           class="explore-btn">
+
+            <i class="bi bi-search me-2"></i>
+
+            Explore Courses
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
